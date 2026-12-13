@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>फ्री फोटो रिसाइज़, PDF कंप्रेस, बैकग्राउंड रिमूवर और सोशल मीडिया साइज़ टूल्स</title>
-<meta name="description" content="फॉर्म के लिए फोटो और सिग्नेचर रिसाइज़ (KB, पिक्सल, DPI), बैकग्राउंड हटाएँ, फोटो से PDF बनाएँ, PDF कंप्रेस करें, YouTube Instagram थंबनेल और सोशल मीडिया साइज़। फ्री और बिना अपलोड।">
+<title>Free Photo Resizer, PDF Compressor, Background Remover & Social Media Size Tools</title>
+<meta name="description" content="Resize photo and signature for forms (KB, pixels, DPI), remove background, convert photos to PDF, compress PDF, and get YouTube, Instagram thumbnail and social media sizes. Free, and files never leave your device.">
 <meta name="claude:search" content="Free online photo and PDF toolbox in Hindi. Resize photo and signature to exact KB, pixel and DPI for forms, remove plain backgrounds, convert images to PDF, compress PDF, edit photos, and make YouTube, Instagram and other social media size images, thumbnails and videos. Everything runs in the browser. Glass-style boxes over scenic valley backgrounds in pink, green and yellow themes. Similar to iLovePDF or Photoresizer tools.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d6336c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -44,81 +44,81 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </head>
 <body>
 <div id="bgart"></div>
-<header><h1>फ्री फोटो और PDF टूल्स</h1><p>फॉर्म के लिए फोटो-सिग्नेचर रिसाइज़, बैकग्राउंड हटाना, PDF बनाना और छोटा करना। सब कुछ आपके फोन में ही होता है, फाइल कहीं अपलोड नहीं होती।</p><div id="th"></div></header>
+<header><h1>Free Photo & PDF Tools</h1><p>Resize photos and signatures for forms, remove backgrounds, make and compress PDFs. Everything runs on your phone, and your files are never uploaded.</p><div id="th"></div></header>
 <nav role="tablist" id="tabs"></nav>
 <main>
 <section class="panel" id="p-resize">
-<h2>फोटो / सिग्नेचर रिसाइज़</h2><p class="sub">साइज़ पिक्सल में और फाइल KB में तय करें।</p>
-<label>फोटो चुनें</label><input type="file" accept="image/*" id="rz-f">
-<label>प्रीसेट</label>
-<select id="rz-p"><option value="">अपना साइज़</option><option value="413,531,50">पासपोर्ट फोटो 35x45mm (50KB)</option><option value="200,230,50">फॉर्म फोटो 200x230 (50KB)</option><option value="140,60,20">सिग्नेचर 140x60 (20KB)</option><option value="256,64,30">सिग्नेचर 256x64 (30KB)</option></select>
-<label>साइज़ की इकाई</label><select id="rz-u"><option value="px">पिक्सल (px)</option><option value="mm">मिलीमीटर (mm)</option><option value="cm">सेंटीमीटर (cm)</option><option value="in">इंच (inch)</option></select>
-<div class="row"><div><label>चौड़ाई</label><input type="number" id="rz-w" value="413" step="any"></div><div><label>ऊँचाई</label><input type="number" id="rz-h" value="531" step="any"></div><div><label>DPI</label><input type="number" id="rz-d" value="300"></div></div>
-<label>फाइल का अधिकतम साइज़</label><div class="row"><input type="number" id="rz-k" value="50" step="any"><select id="rz-ks"><option value="1024">KB</option><option value="1048576">MB</option></select></div>
-<button class="btn" id="rz-go">रिसाइज़ करें</button><div class="msg" id="rz-m"></div><div class="out" id="rz-o"></div>
+<h2>Photo / Signature Resize</h2><p class="sub">Set the size in pixels and the file size in KB.</p>
+<label>Choose a photo</label><input type="file" accept="image/*" id="rz-f">
+<label>Preset</label>
+<select id="rz-p"><option value="">Custom size</option><option value="413,531,50">Passport photo 35x45mm (50KB)</option><option value="200,230,50">Form photo 200x230 (50KB)</option><option value="140,60,20">Signature 140x60 (20KB)</option><option value="256,64,30">Signature 256x64 (30KB)</option></select>
+<label>Size unit</label><select id="rz-u"><option value="px">Pixels (px)</option><option value="mm">Millimetres (mm)</option><option value="cm">Centimetres (cm)</option><option value="in">Inches (in)</option></select>
+<div class="row"><div><label>Width</label><input type="number" id="rz-w" value="413" step="any"></div><div><label>Height</label><input type="number" id="rz-h" value="531" step="any"></div><div><label>DPI</label><input type="number" id="rz-d" value="300"></div></div>
+<label>Maximum file size</label><div class="row"><input type="number" id="rz-k" value="50" step="any"><select id="rz-ks"><option value="1024">KB</option><option value="1048576">MB</option></select></div>
+<button class="btn" id="rz-go">Resize</button><div class="msg" id="rz-m"></div><div class="out" id="rz-o"></div>
 </section>
 <section class="panel" id="p-social">
-<h2>सोशल मीडिया साइज़ और थंबनेल</h2><p class="sub">प्लेटफ़ॉर्म और टाइप चुनें, फिर फोटो या वीडियो डालें। फोटो पर टेक्स्ट लिखकर थंबनेल भी बना सकते हैं।</p>
-<div class="row"><div><label>प्लेटफ़ॉर्म</label><select id="sm-p"></select></div><div><label>टाइप</label><select id="sm-t"></select></div></div>
+<h2>Social Media Sizes & Thumbnails</h2><p class="sub">Pick a platform and type, then add a photo or video. You can also write text on a photo to make a thumbnail.</p>
+<div class="row"><div><label>Platform</label><select id="sm-p"></select></div><div><label>Type</label><select id="sm-t"></select></div></div>
 <div class="msg" id="sm-i"></div>
-<label>फोटो या वीडियो चुनें</label><input type="file" accept="image/*,video/*" id="sm-f">
-<div class="row"><div><label>फिट</label><select id="sm-fit"><option value="cover">पूरा भरें (किनारे कटेंगे)</option><option value="contain">पूरा दिखाएँ (खाली जगह रंग से)</option></select></div><div><label>खाली जगह का रंग</label><input type="color" id="sm-bg" value="#000000"></div></div>
-<label>थंबनेल टेक्स्ट (वैकल्पिक, सिर्फ़ फोटो पर)</label><input type="text" id="sm-tx" placeholder="जैसे: 5 मिनट में सीखें">
-<div class="row"><div><label>टेक्स्ट रंग</label><input type="color" id="sm-tc" value="#ffd23f"></div><div><label>टेक्स्ट साइज़</label><input type="range" id="sm-ts" min="4" max="20" value="9"></div></div>
-<button class="btn" id="sm-go">बनाएँ</button><div class="msg" id="sm-m"></div><div class="out"><canvas id="sm-cv" hidden></canvas></div>
-<button class="btn alt" id="sm-dl" hidden>डाउनलोड</button>
-<p class="sub" style="margin-top:14px">वीडियो असली रफ़्तार से दोबारा रिकॉर्ड होता है, यानी 1 मिनट के वीडियो में 1 मिनट लगेगा। इस दौरान स्क्रीन चालू रखें और टैब न बदलें। प्लेटफ़ॉर्म समय-समय पर साइज़ बदलते हैं, इसलिए अपलोड से पहले एक बार जाँच लें।</p>
+<label>Choose a photo or video</label><input type="file" accept="image/*,video/*" id="sm-f">
+<div class="row"><div><label>Fit</label><select id="sm-fit"><option value="cover">Fill (edges may be cropped)</option><option value="contain">Fit (empty space filled with colour)</option></select></div><div><label>Empty space colour</label><input type="color" id="sm-bg" value="#000000"></div></div>
+<label>Thumbnail text (optional, photos only)</label><input type="text" id="sm-tx" placeholder="e.g. Learn in 5 minutes">
+<div class="row"><div><label>Text colour</label><input type="color" id="sm-tc" value="#ffd23f"></div><div><label>Text size</label><input type="range" id="sm-ts" min="4" max="20" value="9"></div></div>
+<button class="btn" id="sm-go">Create</button><div class="msg" id="sm-m"></div><div class="out"><canvas id="sm-cv" hidden></canvas></div>
+<button class="btn alt" id="sm-dl" hidden>Download</button>
+<p class="sub" style="margin-top:14px">Video is re-recorded at normal speed, so a 1-minute video takes 1 minute. Keep the screen on and do not switch tabs meanwhile. Platforms change their sizes from time to time, so check once before uploading.</p>
 </section>
 <section class="panel" id="p-bg">
-<h2>बैकग्राउंड हटाएँ</h2><p class="sub">सादे (एक रंग के) बैकग्राउंड वाली फोटो पर सबसे अच्छा चलता है, जैसे दीवार या स्टूडियो फोटो।</p>
-<label>फोटो चुनें</label><input type="file" accept="image/*" id="bg-f">
-<label>कितना रंग हटाना है: <span id="bg-tv">40</span></label><input type="range" id="bg-t" min="5" max="120" value="40">
-<label>नया बैकग्राउंड</label><select id="bg-c"><option value="">पारदर्शी (PNG)</option><option value="#ffffff">सफ़ेद</option><option value="#2457ff">नीला</option><option value="#d92d2d">लाल</option></select>
-<button class="btn" id="bg-go">बैकग्राउंड हटाएँ</button><div class="msg" id="bg-m"></div><div class="out"><canvas id="bg-cv" class="chk" hidden></canvas></div>
-<button class="btn alt" id="bg-dl" hidden>डाउनलोड</button>
+<h2>Remove Background</h2><p class="sub">Works best on photos with a plain, single-colour background, like a wall or studio photo.</p>
+<label>Choose a photo</label><input type="file" accept="image/*" id="bg-f">
+<label>Colour tolerance: <span id="bg-tv">40</span></label><input type="range" id="bg-t" min="5" max="120" value="40">
+<label>New background</label><select id="bg-c"><option value="">Transparent (PNG)</option><option value="#ffffff">White</option><option value="#2457ff">Blue</option><option value="#d92d2d">Red</option></select>
+<button class="btn" id="bg-go">Remove Background</button><div class="msg" id="bg-m"></div><div class="out"><canvas id="bg-cv" class="chk" hidden></canvas></div>
+<button class="btn alt" id="bg-dl" hidden>Download</button>
 </section>
 <section class="panel" id="p-pdf">
-<h2>फोटो से PDF</h2><p class="sub">एक या कई फोटो चुनें, हर फोटो एक पेज बनेगी।</p>
-<label>फोटो चुनें</label><input type="file" accept="image/*" multiple id="pd-f">
-<button class="btn" id="pd-go">PDF बनाएँ</button><div class="msg" id="pd-m"></div>
+<h2>Photo to PDF</h2><p class="sub">Choose one or more photos. Each photo becomes one page.</p>
+<label>Choose a photo</label><input type="file" accept="image/*" multiple id="pd-f">
+<button class="btn" id="pd-go">Create PDF</button><div class="msg" id="pd-m"></div>
 </section>
 <section class="panel" id="p-comp">
-<h2>PDF छोटा करें</h2><p class="sub">हर पेज को फोटो बनाकर दोबारा PDF बनाई जाती है, इसलिए टेक्स्ट सेलेक्ट नहीं होगा। स्कैन की हुई PDF के लिए सबसे अच्छा।</p>
-<label>PDF चुनें</label><input type="file" accept="application/pdf" id="pc-f">
-<label>कंप्रेशन</label><select id="pc-l"><option value="1.4,0.7">हल्का (अच्छी क्वालिटी)</option><option value="1.1,0.5" selected>मध्यम</option><option value="0.8,0.35">ज़्यादा (सबसे छोटी)</option></select>
-<button class="btn" id="pc-go">PDF छोटा करें</button><div class="msg" id="pc-m"></div>
+<h2>Compress PDF</h2><p class="sub">Each page is turned into an image and the PDF is rebuilt, so text will not be selectable. Best for scanned PDFs.</p>
+<label>Choose a PDF</label><input type="file" accept="application/pdf" id="pc-f">
+<label>Compression</label><select id="pc-l"><option value="1.4,0.7">Light (best quality)</option><option value="1.1,0.5" selected>Medium</option><option value="0.8,0.35">High (smallest file)</option></select>
+<button class="btn" id="pc-go">Compress PDF</button><div class="msg" id="pc-m"></div>
 </section>
 <section class="panel" id="p-edit">
-<h2>फोटो एडिटर</h2><p class="sub">चमक, कंट्रास्ट, रंग, ब्लर, घुमाना और पलटना।</p>
-<label>फोटो चुनें</label><input type="file" accept="image/*" id="ed-f">
-<label>चमक</label><input type="range" id="ed-b" min="50" max="150" value="100">
-<label>कंट्रास्ट</label><input type="range" id="ed-c" min="50" max="150" value="100">
-<label>रंग गहराई</label><input type="range" id="ed-s" min="0" max="200" value="100">
-<label>ब्लर</label><input type="range" id="ed-bl" min="0" max="10" value="0">
-<div class="row"><button class="btn" id="ed-g">ब्लैक-व्हाइट</button><button class="btn" id="ed-r">घुमाएँ</button><button class="btn" id="ed-fl">पलटें</button></div>
+<h2>Photo Editor</h2><p class="sub">Brightness, contrast, colour, blur, rotate and flip.</p>
+<label>Choose a photo</label><input type="file" accept="image/*" id="ed-f">
+<label>Brightness</label><input type="range" id="ed-b" min="50" max="150" value="100">
+<label>Contrast</label><input type="range" id="ed-c" min="50" max="150" value="100">
+<label>Saturation</label><input type="range" id="ed-s" min="0" max="200" value="100">
+<label>Blur</label><input type="range" id="ed-bl" min="0" max="10" value="0">
+<div class="row"><button class="btn" id="ed-g">Black & White</button><button class="btn" id="ed-r">Rotate</button><button class="btn" id="ed-fl">Flip</button></div>
 <div class="out"><canvas id="ed-cv" hidden></canvas></div>
-<button class="btn alt" id="ed-dl" hidden>डाउनलोड (JPG)</button>
+<button class="btn alt" id="ed-dl" hidden>Download (JPG)</button>
 </section>
 <section class="panel" id="p-conv">
-<h2>साइज़ कन्वर्टर</h2><p class="sub">फाइल साइज़ (Bytes, KB, MB, GB) और लंबाई से पिक्सल निकालें।</p>
-<label>फाइल साइज़</label>
+<h2>Size Converter</h2><p class="sub">Convert file sizes (Bytes, KB, MB, GB) and turn lengths into pixels.</p>
+<label>File size</label>
 <div class="row"><input type="number" id="cv-v" value="1" min="0" step="any"><select id="cv-u"><option value="1">Bytes</option><option value="1024">KB</option><option value="1048576" selected>MB</option><option value="1073741824">GB</option></select></div>
 <div class="msg" id="cv-o"></div>
-<label>लंबाई से पिक्सल (वैल्यू, इकाई, DPI)</label>
+<label>Length to pixels (value, unit, DPI)</label>
 <div class="row"><input type="number" id="cl-v" value="3.5" step="any"><select id="cl-u"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="in">inch</option></select><input type="number" id="cl-d" value="300"></div>
 <div class="msg" id="cl-o"></div>
 </section>
 <section class="panel" id="p-soon">
-<h2>वीडियो एडिटर और टेम्पलेट्स</h2><p class="sub">ये दोनों अभी इस वर्ज़न में नहीं हैं। वीडियो एडिटिंग के लिए भारी सर्वर या बड़ी लाइब्रेरी चाहिए, इसलिए इसे अगले चरण में जोड़ेंगे।</p>
+<h2>Video Editor & Templates</h2><p class="sub">These are not in this version yet. Video editing needs heavy servers or large libraries, so it will be added in a later update.</p>
 </section>
-<div class="ad">यहाँ Google AdSense का विज्ञापन लगेगा</div>
+<div class="ad">Google AdSense ad will appear here</div>
 </main>
-<footer>आपकी फाइलें सिर्फ़ आपके ब्राउज़र में प्रोसेस होती हैं।</footer>
-<button id="fab" hidden aria-label="ऐप डाउनलोड करें"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>ऐप डाउनलोड करें</button>
-<div id="ih" hidden><b>ऐप कैसे इंस्टॉल करें</b><p style="margin:6px 0 0;font-size:14px" id="ihm"></p></div>
+<footer>Your files are processed only in your browser.</footer>
+<button id="fab" hidden aria-label="Download App"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download App</button>
+<div id="ih" hidden><b>How to install the app</b><p style="margin:6px 0 0;font-size:14px" id="ihm"></p></div>
 <script>
 const $=s=>document.querySelector(s);
-const tabs=[['resize','रिसाइज़'],['social','सोशल मीडिया साइज़'],['bg','बैकग्राउंड हटाएँ'],['pdf','फोटो से PDF'],['comp','PDF छोटा करें'],['edit','फोटो एडिटर'],['conv','KB ↔ MB'],['soon','वीडियो / टेम्पलेट']];
+const tabs=[['resize','Resize'],['social','Social Sizes'],['bg','Remove Background'],['pdf','Photo to PDF'],['comp','Compress PDF'],['edit','Photo Editor'],['conv','KB ↔ MB'],['soon','Video / Templates']];
 function show(id){tabs.forEach(([k],i)=>{$('#p-'+k).classList.toggle('on',k===id);$('#tabs').children[i].setAttribute('aria-selected',k===id)});try{history.replaceState(null,'','#'+id)}catch(e){}}
 tabs.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('role','tab');b.onclick=()=>show(k);$('#tabs').append(b)});
 show(tabs.some(t=>'#'+t[0]===location.hash)?location.hash.slice(1):'resize');
@@ -139,36 +139,36 @@ let t0='pink';try{t0=localStorage.getItem('th')||'pink'}catch(e){}setTheme(PAL[t
 $('#rz-p').onchange=e=>{if(e.target.value){const[a,b,c]=e.target.value.split(',');$('#rz-u').value='px';$('#rz-w').value=a;$('#rz-h').value=b;$('#rz-k').value=c;$('#rz-ks').value='1024'}};
 async function setDpi(b,d){const a=new Uint8Array(await b.arrayBuffer());if(a[2]===255&&a[3]===224&&a[6]===74){a[13]=1;a[14]=d>>8;a[15]=d&255;a[16]=d>>8;a[17]=d&255}return new Blob([a],{type:'image/jpeg'})}
 function conv(){const v=+$('#cv-v').value*$('#cv-u').value;$('#cv-o').innerHTML=`${v.toLocaleString()} Bytes<br>${(v/1024).toFixed(2)} KB<br>${(v/1048576).toFixed(4)} MB<br>${(v/1073741824).toFixed(6)} GB`}
-function len(){const v=+$('#cl-v').value,u=$('#cl-u').value,d=+$('#cl-d').value,i=u==='mm'?v/25.4:u==='cm'?v/2.54:v;$('#cl-o').textContent=`${Math.round(i*d)} पिक्सल (${d} DPI पर)`}
+function len(){const v=+$('#cl-v').value,u=$('#cl-u').value,d=+$('#cl-d').value,i=u==='mm'?v/25.4:u==='cm'?v/2.54:v;$('#cl-o').textContent=`${Math.round(i*d)} pixels (at ${d} DPI)`}
 ['cv-v','cv-u'].forEach(k=>$('#'+k).oninput=conv);['cl-v','cl-u','cl-d'].forEach(k=>$('#'+k).oninput=len);conv();len();
 $('#rz-go').onclick=async()=>{
-  const f=$('#rz-f').files[0];if(!f)return $('#rz-m').textContent='पहले फोटो चुनें।';
+  const f=$('#rz-f').files[0];if(!f)return $('#rz-m').textContent='Please choose a photo first.';
   const img=await loadImg(f),dpi=+$('#rz-d').value||300,u=$('#rz-u').value,cvp=v=>Math.min(8000,Math.max(1,Math.round(u==='mm'?v/25.4*dpi:u==='cm'?v/2.54*dpi:u==='in'?v*dpi:v))),w=cvp(+$('#rz-w').value),h=cvp(+$('#rz-h').value),max=+$('#rz-k').value*+$('#rz-ks').value;
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
   let lo=0.05,hi=0.95,best=await toBlob(c,'image/jpeg',lo);
   for(let i=0;i<8;i++){const m=(lo+hi)/2,b=await toBlob(c,'image/jpeg',m);if(b.size<=max){best=b;lo=m}else hi=m}
-  best=await setDpi(best,dpi);const ok=best.size<=max;$('#rz-m').textContent=ok?`तैयार: ${w}x${h} पिक्सल, ${dpi} DPI, ${kb(best)}`:`साइज़ ${kb(best)} रहा, चौड़ाई-ऊँचाई घटाकर फिर कोशिश करें।`;
+  best=await setDpi(best,dpi);const ok=best.size<=max;$('#rz-m').textContent=ok?`Done: ${w}x${h} pixels, ${dpi} DPI, ${kb(best)}`:`File is ${kb(best)}. Reduce the width and height and try again.`;
   $('#rz-o').innerHTML='';const im=new Image();im.src=URL.createObjectURL(best);$('#rz-o').append(im);
-  const d=document.createElement('button');d.className='btn alt';d.textContent='डाउनलोड';d.onclick=()=>dl(best,'resized.jpg');$('#rz-o').append(d);
+  const d=document.createElement('button');d.className='btn alt';d.textContent='Download';d.onclick=()=>dl(best,'resized.jpg');$('#rz-o').append(d);
 };
 
 // Social sizes
 const SM={
-'YouTube':[['थंबनेल',1280,720],['वीडियो 16:9 (Full HD)',1920,1080],['Shorts वीडियो',1080,1920],['चैनल बैनर',2560,1440],['प्रोफाइल फोटो',800,800]],
-'Instagram':[['पोस्ट चौकोर',1080,1080],['पोस्ट पोर्ट्रेट 4:5',1080,1350],['पोस्ट लैंडस्केप',1080,566],['रील / स्टोरी',1080,1920],['प्रोफाइल फोटो',320,320]],
-'Facebook':[['पोस्ट फोटो',1200,630],['वीडियो 16:9',1280,720],['स्टोरी / रील',1080,1920],['कवर फोटो',820,312],['प्रोफाइल फोटो',320,320]],
-'Snapchat':[['स्नैप / स्टोरी',1080,1920],['जियोफ़िल्टर',1080,2340]],
-'ShareChat / Moj':[['पोस्ट चौकोर',1080,1080],['Moj वीडियो',1080,1920],['प्रोफाइल फोटो',500,500]],
-'X (Twitter)':[['पोस्ट फोटो',1600,900],['वीडियो',1280,720],['हेडर',1500,500],['प्रोफाइल फोटो',400,400]],
-'LinkedIn':[['पोस्ट फोटो',1200,627],['वीडियो',1920,1080],['बैनर',1584,396],['प्रोफाइल फोटो',400,400]],
-'Pinterest':[['पिन 2:3',1000,1500],['पिन चौकोर',1000,1000]],
-'WhatsApp':[['स्टेटस',1080,1920],['प्रोफाइल DP',500,500]],
-'Telegram':[['चैनल / ग्रुप फोटो',512,512],['स्टिकर',512,512]],
-'TikTok':[['वीडियो',1080,1920],['प्रोफाइल फोटो',200,200]]};
+'YouTube':[['Thumbnail',1280,720],['Video 16:9 (Full HD)',1920,1080],['Shorts video',1080,1920],['Channel banner',2560,1440],['Profile photo',800,800]],
+'Instagram':[['Square post',1080,1080],['Portrait post 4:5',1080,1350],['Landscape post',1080,566],['Reel / Story',1080,1920],['Profile photo',320,320]],
+'Facebook':[['Post photo',1200,630],['Video 16:9',1280,720],['Story / Reel',1080,1920],['Cover photo',820,312],['Profile photo',320,320]],
+'Snapchat':[['Snap / Story',1080,1920],['Geofilter',1080,2340]],
+'ShareChat / Moj':[['Square post',1080,1080],['Moj video',1080,1920],['Profile photo',500,500]],
+'X (Twitter)':[['Post photo',1600,900],['Video',1280,720],['Header',1500,500],['Profile photo',400,400]],
+'LinkedIn':[['Post photo',1200,627],['Video',1920,1080],['Banner',1584,396],['Profile photo',400,400]],
+'Pinterest':[['Pin 2:3',1000,1500],['Square pin',1000,1000]],
+'WhatsApp':[['Status',1080,1920],['Profile DP',500,500]],
+'Telegram':[['Channel / Group photo',512,512],['Sticker',512,512]],
+'TikTok':[['Video',1080,1920],['Profile photo',200,200]]};
 const smP=$('#sm-p'),smT=$('#sm-t');let smBlob=null,smExt='png';
 Object.keys(SM).forEach(k=>smP.add(new Option(k,k)));
 const smSz=()=>SM[smP.value][smT.value];
-function smInfo(){const[,w,h]=smSz(),g=(a,b)=>b?g(b,a%b):a,d=g(w,h);$('#sm-i').textContent=`साइज़: ${w}x${h} पिक्सल, अनुपात ${w/d}:${h/d}`}
+function smInfo(){const[,w,h]=smSz(),g=(a,b)=>b?g(b,a%b):a,d=g(w,h);$('#sm-i').textContent=`Size: ${w}x${h} pixels, ratio ${w/d}:${h/d}`}
 function smFill(){smT.innerHTML='';SM[smP.value].forEach((s,i)=>smT.add(new Option(`${s[0]} (${s[1]}x${s[2]})`,i)));smInfo()}
 smP.onchange=smFill;smT.onchange=smInfo;smFill();
 function smDraw(src,sw,sh,c,w,h,fit,bg){c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);const s=(fit==='cover'?Math.max:Math.min)(w/sw,h/sh),dw=sw*s,dh=sh*s;x.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh)}
@@ -176,7 +176,7 @@ function smText(c,t,col,k){if(!t)return;const x=c.getContext('2d'),fs=c.height*k
  const ls=[];let l='';for(const w of t.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>c.width*0.9&&l){ls.push(l);l=w}else l=n}ls.push(l);
  ls.forEach((s,i)=>{const y=c.height*0.95-(ls.length-1-i)*fs*1.2;x.strokeText(s,c.width/2,y);x.fillText(s,c.width/2,y)})}
 $('#sm-go').onclick=async()=>{
- const f=$('#sm-f').files[0];if(!f)return $('#sm-m').textContent='पहले फोटो या वीडियो चुनें।';
+ const f=$('#sm-f').files[0];if(!f)return $('#sm-m').textContent='Please choose a photo or video first.';
  const[,w,h]=smSz(),fit=$('#sm-fit').value,bg=$('#sm-bg').value,c=$('#sm-cv');$('#sm-dl').hidden=true;c.hidden=false;
  try{
   if(f.type.startsWith('video')){
@@ -185,21 +185,21 @@ $('#sm-go').onclick=async()=>{
    const st=c.captureStream(30);dst.stream.getAudioTracks().forEach(t=>st.addTrack(t));
    const mt=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:5e6}),ch=[];
    rec.ondataavailable=e=>ch.push(e.data);
-   rec.onstop=()=>{smBlob=new Blob(ch,{type:mt});smExt=mt.includes('mp4')?'mp4':'webm';$('#sm-m').textContent=`वीडियो तैयार: ${w}x${h}, ${kb(smBlob)}`;$('#sm-dl').hidden=false;ac.close()};
-   const tick=()=>{smDraw(v,v.videoWidth,v.videoHeight,c,w,h,fit,bg);$('#sm-m').textContent=`बन रहा है... ${Math.round(v.currentTime/v.duration*100)}%`;if(!v.ended)requestAnimationFrame(tick)};
+   rec.onstop=()=>{smBlob=new Blob(ch,{type:mt});smExt=mt.includes('mp4')?'mp4':'webm';$('#sm-m').textContent=`Video ready: ${w}x${h}, ${kb(smBlob)}`;$('#sm-dl').hidden=false;ac.close()};
+   const tick=()=>{smDraw(v,v.videoWidth,v.videoHeight,c,w,h,fit,bg);$('#sm-m').textContent=`Processing... ${Math.round(v.currentTime/v.duration*100)}%`;if(!v.ended)requestAnimationFrame(tick)};
    v.onended=()=>setTimeout(()=>rec.stop(),300);rec.start();await ac.resume();await v.play();tick();
   }else{
    const i=await loadImg(f);smDraw(i,i.width,i.height,c,w,h,fit,bg);smText(c,$('#sm-tx').value.trim(),$('#sm-tc').value,+$('#sm-ts').value);
-   smBlob=await toBlob(c,'image/png');smExt='png';$('#sm-m').textContent=`तैयार: ${w}x${h} पिक्सल, ${kb(smBlob)}`;$('#sm-dl').hidden=false;
+   smBlob=await toBlob(c,'image/png');smExt='png';$('#sm-m').textContent=`Done: ${w}x${h} pixels, ${kb(smBlob)}`;$('#sm-dl').hidden=false;
   }
- }catch(e){$('#sm-m').textContent='यह फाइल इस ब्राउज़र में नहीं बन पाई। Chrome में फिर कोशिश करें।'}
+ }catch(e){$('#sm-m').textContent='This file could not be processed in this browser. Please try in Chrome.'}
 };
 $('#sm-dl').onclick=()=>dl(smBlob,'social.'+smExt);
 
 // Background remove
 $('#bg-t').oninput=e=>$('#bg-tv').textContent=e.target.value;
 $('#bg-go').onclick=async()=>{
-  const f=$('#bg-f').files[0];if(!f)return $('#bg-m').textContent='पहले फोटो चुनें।';
+  const f=$('#bg-f').files[0];if(!f)return $('#bg-m').textContent='Please choose a photo first.';
   const img=await loadImg(f),s=Math.min(1,1400/Math.max(img.width,img.height)),w=Math.round(img.width*s),h=Math.round(img.height*s);
   const c=$('#bg-cv');c.hidden=false;c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
   const id=x.getImageData(0,0,w,h),d=id.data,t=+$('#bg-t').value;
@@ -213,7 +213,7 @@ $('#bg-go').onclick=async()=>{
   const col=$('#bg-c').value,rgb=col?[1,3,5].map(k=>parseInt(col.substr(k,2),16)):null;
   for(let i=0;i<w*h;i++)if(seen[i]){if(rgb){d[i*4]=rgb[0];d[i*4+1]=rgb[1];d[i*4+2]=rgb[2]}else d[i*4+3]=0}
   x.putImageData(id,0,0);c.classList.toggle('chk',!col);
-  $('#bg-m').textContent='हो गया। अगर किनारे कट गए या बैकग्राउंड बचा है तो स्लाइडर बदलकर फिर दबाएँ।';$('#bg-dl').hidden=false;
+  $('#bg-m').textContent='Done. If edges are cut or some background is left, change the slider and press again.';$('#bg-dl').hidden=false;
 };
 $('#bg-dl').onclick=async()=>dl(await toBlob($('#bg-cv'),'image/png'),'no-background.png');
 
@@ -241,26 +241,26 @@ async function jpegPage(src,w,h,q,s){
   const b=await toBlob(c,'image/jpeg',q);return{data:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height};
 }
 $('#pd-go').onclick=async()=>{
-  const fs=[...$('#pd-f').files];if(!fs.length)return $('#pd-m').textContent='पहले फोटो चुनें।';
-  $('#pd-m').textContent='बन रही है...';const pg=[];
+  const fs=[...$('#pd-f').files];if(!fs.length)return $('#pd-m').textContent='Please choose a photo first.';
+  $('#pd-m').textContent='Creating...';const pg=[];
   for(const f of fs){const i=await loadImg(f),s=Math.min(1,2000/Math.max(i.width,i.height));pg.push(await jpegPage(i,i.width,i.height,0.85,s))}
-  const b=makePDF(pg);$('#pd-m').textContent=`PDF तैयार: ${fs.length} पेज, ${kb(b)}`;dl(b,'photos.pdf');
+  const b=makePDF(pg);$('#pd-m').textContent=`PDF ready: ${fs.length} pages, ${kb(b)}`;dl(b,'photos.pdf');
 };
 
 // PDF compress (pdf.js from cdnjs)
 function loadPdfJs(){return new Promise((ok,no)=>{if(window.pdfjsLib)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{
   pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob(["importScripts('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')"],{type:'text/javascript'}));ok()};s.onerror=no;document.head.append(s)})}
 $('#pc-go').onclick=async()=>{
-  const f=$('#pc-f').files[0];if(!f)return $('#pc-m').textContent='पहले PDF चुनें।';
+  const f=$('#pc-f').files[0];if(!f)return $('#pc-m').textContent='Please choose a PDF first.';
   const[sc,q]=$('#pc-l').value.split(',').map(Number);
-  try{$('#pc-m').textContent='तैयार हो रहा है...';await loadPdfJs();
+  try{$('#pc-m').textContent='Getting ready...';await loadPdfJs();
     const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,pg=[];
-    for(let n=1;n<=doc.numPages;n++){$('#pc-m').textContent=`पेज ${n}/${doc.numPages}...`;
+    for(let n=1;n<=doc.numPages;n++){$('#pc-m').textContent=`Page ${n}/${doc.numPages}...`;
       const p=await doc.getPage(n),v=p.getViewport({scale:sc*1.4}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;
       await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;pg.push(await jpegPage(c,c.width,c.height,q,1))}
-    const b=makePDF(pg);$('#pc-m').textContent=`पहले ${kb(f)}, अब ${kb(b)}`+(b.size>=f.size?'। यह PDF पहले से छोटी है, मूल फाइल ही रखें।':'');
+    const b=makePDF(pg);$('#pc-m').textContent=`Before ${kb(f)}, now ${kb(b)}`+(b.size>=f.size?'. This PDF is already small, keep the original file.':'');
     if(b.size<f.size)dl(b,'compressed.pdf');
-  }catch(e){$('#pc-m').textContent='यह टूल अभी नहीं चल पाया। पेज रीफ्रेश करके फिर कोशिश करें।'}
+  }catch(e){$('#pc-m').textContent='The tool could not run. Refresh the page and try again.'}
 };
 
 // Photo editor
