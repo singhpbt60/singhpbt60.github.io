@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>फ्री फोटो रिसाइज़, PDF कंप्रेस, बैकग्राउंड रिमूवर और सोशल मीडिया साइज़ टूल्स</title>
+<meta name="description" content="फॉर्म के लिए फोटो और सिग्नेचर रिसाइज़ (KB, पिक्सल, DPI), बैकग्राउंड हटाएँ, फोटो से PDF बनाएँ, PDF कंप्रेस करें, YouTube Instagram थंबनेल और सोशल मीडिया साइज़। फ्री और बिना अपलोड।">
+<meta name="claude:search" content="Free online photo and PDF toolbox in Hindi. Resize photo and signature to exact KB, pixel and DPI for forms, remove plain backgrounds, convert images to PDF, compress PDF, edit photos, and make YouTube, Instagram and other social media size images, thumbnails and videos. Everything runs in the browser. Glass-style boxes over scenic valley backgrounds in pink, green and yellow themes. Similar to iLovePDF or Photoresizer tools.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d6336c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f5;--card:rgba(255,255,255,.88);--ink:#2a1a22;--mut:#6b5560;--pri:#d6336c;--on:#fff;--line:#f3c6d6;--hi:#ffd23f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=green]{--bg:#eefaf0;--pri:#2f9e44;--line:#c4e7cb;--ink:#14281a;--mut:#4d6654}
+:root[data-theme=yellow]{--bg:#fff9db;--pri:#d9480f;--line:#f5e3a3;--ink:#2b2305;--mut:#6b5f2a}
+#th{display:flex;gap:10px;margin-top:12px}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif}#bgart{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center bottom;background-repeat:no-repeat}
+header{max-width:724px;width:calc(100% - 36px);margin:18px auto 0;padding:18px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+header p{margin:0;color:var(--mut)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 18px;max-width:760px;margin:auto;scrollbar-width:none}
+nav button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:99px;font:600 15px Hind,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:var(--pri);color:var(--on);border-color:var(--pri)}
+main{max-width:760px;margin:auto;padding:0 18px 40px}
+.panel{display:none;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel.on{display:block}
+h2{margin:0 0 4px;font-size:20px}.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input[type=file],input[type=number],select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--pri)}input[type=text]{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}input[type=color]{width:100%;height:42px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{margin-top:14px;background:var(--pri);color:var(--on);border:0;padding:12px 18px;border-radius:10px;font:700 16px Hind,sans-serif;cursor:pointer;width:100%}
+.btn.alt{background:var(--hi);color:#14213d}
+.out{margin-top:14px;text-align:center}
+.out canvas,.out img{max-width:100%;max-height:340px;border-radius:8px;border:1px solid var(--line)}
+.chk{background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/16px 16px}
+.msg{font-size:14px;color:var(--mut);margin-top:8px;min-height:20px}
+.ad{margin:18px 0;background:var(--card);border:1.5px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--mut);font-size:13px}
+footer{max-width:724px;width:calc(100% - 36px);margin:0 auto 30px;padding:12px 16px;background:var(--card);border-radius:12px;color:var(--mut);font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="bgart"></div>
+<header><h1>फ्री फोटो और PDF टूल्स</h1><p>फॉर्म के लिए फोटो-सिग्नेचर रिसाइज़, बैकग्राउंड हटाना, PDF बनाना और छोटा करना। सब कुछ आपके फोन में ही होता है, फाइल कहीं अपलोड नहीं होती।</p><div id="th"></div><button class="btn alt" id="inst" hidden>ऐप इंस्टॉल करें</button></header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+<section class="panel" id="p-resize">
+<h2>फोटो / सिग्नेचर रिसाइज़</h2><p class="sub">साइज़ पिक्सल में और फाइल KB में तय करें।</p>
+<label>फोटो चुनें</label><input type="file" accept="image/*" id="rz-f">
+<label>प्रीसेट</label>
+<select id="rz-p"><option value="">अपना साइज़</option><option value="413,531,50">पासपोर्ट फोटो 35x45mm (50KB)</option><option value="200,230,50">फॉर्म फोटो 200x230 (50KB)</option><option value="140,60,20">सिग्नेचर 140x60 (20KB)</option><option value="256,64,30">सिग्नेचर 256x64 (30KB)</option></select>
+<label>साइज़ की इकाई</label><select id="rz-u"><option value="px">पिक्सल (px)</option><option value="mm">मिलीमीटर (mm)</option><option value="cm">सेंटीमीटर (cm)</option><option value="in">इंच (inch)</option></select>
+<div class="row"><div><label>चौड़ाई</label><input type="number" id="rz-w" value="413" step="any"></div><div><label>ऊँचाई</label><input type="number" id="rz-h" value="531" step="any"></div><div><label>DPI</label><input type="number" id="rz-d" value="300"></div></div>
+<label>फाइल का अधिकतम साइज़</label><div class="row"><input type="number" id="rz-k" value="50" step="any"><select id="rz-ks"><option value="1024">KB</option><option value="1048576">MB</option></select></div>
+<button class="btn" id="rz-go">रिसाइज़ करें</button><div class="msg" id="rz-m"></div><div class="out" id="rz-o"></div>
+</section>
+<section class="panel" id="p-social">
+<h2>सोशल मीडिया साइज़ और थंबनेल</h2><p class="sub">प्लेटफ़ॉर्म और टाइप चुनें, फिर फोटो या वीडियो डालें। फोटो पर टेक्स्ट लिखकर थंबनेल भी बना सकते हैं।</p>
+<div class="row"><div><label>प्लेटफ़ॉर्म</label><select id="sm-p"></select></div><div><label>टाइप</label><select id="sm-t"></select></div></div>
+<div class="msg" id="sm-i"></div>
+<label>फोटो या वीडियो चुनें</label><input type="file" accept="image/*,video/*" id="sm-f">
+<div class="row"><div><label>फिट</label><select id="sm-fit"><option value="cover">पूरा भरें (किनारे कटेंगे)</option><option value="contain">पूरा दिखाएँ (खाली जगह रंग से)</option></select></div><div><label>खाली जगह का रंग</label><input type="color" id="sm-bg" value="#000000"></div></div>
+<label>थंबनेल टेक्स्ट (वैकल्पिक, सिर्फ़ फोटो पर)</label><input type="text" id="sm-tx" placeholder="जैसे: 5 मिनट में सीखें">
+<div class="row"><div><label>टेक्स्ट रंग</label><input type="color" id="sm-tc" value="#ffd23f"></div><div><label>टेक्स्ट साइज़</label><input type="range" id="sm-ts" min="4" max="20" value="9"></div></div>
+<button class="btn" id="sm-go">बनाएँ</button><div class="msg" id="sm-m"></div><div class="out"><canvas id="sm-cv" hidden></canvas></div>
+<button class="btn alt" id="sm-dl" hidden>डाउनलोड</button>
+<p class="sub" style="margin-top:14px">वीडियो असली रफ़्तार से दोबारा रिकॉर्ड होता है, यानी 1 मिनट के वीडियो में 1 मिनट लगेगा। इस दौरान स्क्रीन चालू रखें और टैब न बदलें। प्लेटफ़ॉर्म समय-समय पर साइज़ बदलते हैं, इसलिए अपलोड से पहले एक बार जाँच लें।</p>
+</section>
+<section class="panel" id="p-bg">
+<h2>बैकग्राउंड हटाएँ</h2><p class="sub">सादे (एक रंग के) बैकग्राउंड वाली फोटो पर सबसे अच्छा चलता है, जैसे दीवार या स्टूडियो फोटो।</p>
+<label>फोटो चुनें</label><input type="file" accept="image/*" id="bg-f">
+<label>कितना रंग हटाना है: <span id="bg-tv">40</span></label><input type="range" id="bg-t" min="5" max="120" value="40">
+<label>नया बैकग्राउंड</label><select id="bg-c"><option value="">पारदर्शी (PNG)</option><option value="#ffffff">सफ़ेद</option><option value="#2457ff">नीला</option><option value="#d92d2d">लाल</option></select>
+<button class="btn" id="bg-go">बैकग्राउंड हटाएँ</button><div class="msg" id="bg-m"></div><div class="out"><canvas id="bg-cv" class="chk" hidden></canvas></div>
+<button class="btn alt" id="bg-dl" hidden>डाउनलोड</button>
+</section>
+<section class="panel" id="p-pdf">
+<h2>फोटो से PDF</h2><p class="sub">एक या कई फोटो चुनें, हर फोटो एक पेज बनेगी।</p>
+<label>फोटो चुनें</label><input type="file" accept="image/*" multiple id="pd-f">
+<button class="btn" id="pd-go">PDF बनाएँ</button><div class="msg" id="pd-m"></div>
+</section>
+<section class="panel" id="p-comp">
+<h2>PDF छोटा करें</h2><p class="sub">हर पेज को फोटो बनाकर दोबारा PDF बनाई जाती है, इसलिए टेक्स्ट सेलेक्ट नहीं होगा। स्कैन की हुई PDF के लिए सबसे अच्छा।</p>
+<label>PDF चुनें</label><input type="file" accept="application/pdf" id="pc-f">
+<label>कंप्रेशन</label><select id="pc-l"><option value="1.4,0.7">हल्का (अच्छी क्वालिटी)</option><option value="1.1,0.5" selected>मध्यम</option><option value="0.8,0.35">ज़्यादा (सबसे छोटी)</option></select>
+<button class="btn" id="pc-go">PDF छोटा करें</button><div class="msg" id="pc-m"></div>
+</section>
+<section class="panel" id="p-edit">
+<h2>फोटो एडिटर</h2><p class="sub">चमक, कंट्रास्ट, रंग, ब्लर, घुमाना और पलटना।</p>
+<label>फोटो चुनें</label><input type="file" accept="image/*" id="ed-f">
+<label>चमक</label><input type="range" id="ed-b" min="50" max="150" value="100">
+<label>कंट्रास्ट</label><input type="range" id="ed-c" min="50" max="150" value="100">
+<label>रंग गहराई</label><input type="range" id="ed-s" min="0" max="200" value="100">
+<label>ब्लर</label><input type="range" id="ed-bl" min="0" max="10" value="0">
+<div class="row"><button class="btn" id="ed-g">ब्लैक-व्हाइट</button><button class="btn" id="ed-r">घुमाएँ</button><button class="btn" id="ed-fl">पलटें</button></div>
+<div class="out"><canvas id="ed-cv" hidden></canvas></div>
+<button class="btn alt" id="ed-dl" hidden>डाउनलोड (JPG)</button>
+</section>
+<section class="panel" id="p-conv">
+<h2>साइज़ कन्वर्टर</h2><p class="sub">फाइल साइज़ (Bytes, KB, MB, GB) और लंबाई से पिक्सल निकालें।</p>
+<label>फाइल साइज़</label>
+<div class="row"><input type="number" id="cv-v" value="1" min="0" step="any"><select id="cv-u"><option value="1">Bytes</option><option value="1024">KB</option><option value="1048576" selected>MB</option><option value="1073741824">GB</option></select></div>
+<div class="msg" id="cv-o"></div>
+<label>लंबाई से पिक्सल (वैल्यू, इकाई, DPI)</label>
+<div class="row"><input type="number" id="cl-v" value="3.5" step="any"><select id="cl-u"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="in">inch</option></select><input type="number" id="cl-d" value="300"></div>
+<div class="msg" id="cl-o"></div>
+</section>
+<section class="panel" id="p-soon">
+<h2>वीडियो एडिटर और टेम्पलेट्स</h2><p class="sub">ये दोनों अभी इस वर्ज़न में नहीं हैं। वीडियो एडिटिंग के लिए भारी सर्वर या बड़ी लाइब्रेरी चाहिए, इसलिए इसे अगले चरण में जोड़ेंगे।</p>
+</section>
+<div class="ad">यहाँ Google AdSense का विज्ञापन लगेगा</div>
+</main>
+<footer>आपकी फाइलें सिर्फ़ आपके ब्राउज़र में प्रोसेस होती हैं।</footer>
+<script>
+const $=s=>document.querySelector(s);
+const tabs=[['resize','रिसाइज़'],['social','सोशल मीडिया साइज़'],['bg','बैकग्राउंड हटाएँ'],['pdf','फोटो से PDF'],['comp','PDF छोटा करें'],['edit','फोटो एडिटर'],['conv','KB ↔ MB'],['soon','वीडियो / टेम्पलेट']];
+function show(id){tabs.forEach(([k],i)=>{$('#p-'+k).classList.toggle('on',k===id);$('#tabs').children[i].setAttribute('aria-selected',k===id)});try{history.replaceState(null,'','#'+id)}catch(e){}}
+tabs.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('role','tab');b.onclick=()=>show(k);$('#tabs').append(b)});
+show(tabs.some(t=>'#'+t[0]===location.hash)?location.hash.slice(1):'resize');
+const loadImg=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
+const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()};
+const kb=b=>{const k=b.size/1024;return k.toFixed(0)+' KB'+(k>=1024?' ('+(k/1024).toFixed(2)+' MB)':'')};
+
+// Scenic backgrounds
+const PAL={pink:[['#ffb3d1','#fff1e6'],'#fff8f0',['#f9b4cd','#f08cb4','#d9609a','#b23a73']],green:[['#a8e0c0','#f3fbe6'],'#fffbd1',['#8fd1a4','#5fb97c','#34995b','#1f7346']],yellow:[['#ffd966','#fff7d6'],'#ffffff',['#f8cf5c','#eab030','#cf8a1c','#9f6212']]};
+function setTheme(k){document.documentElement.dataset.theme=k;const[s,m,h]=PAL[k];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s[0]}"/><stop offset="1" stop-color="${s[1]}"/></linearGradient></defs><rect width="400" height="800" fill="url(#g)"/><circle cx="300" cy="190" r="46" fill="${m}" opacity=".9"/><circle cx="300" cy="190" r="76" fill="${m}" opacity=".3"/><path d="M0 470Q90 380 190 450T400 420V800H0Z" fill="${h[0]}"/><path d="M0 540Q120 450 240 530T400 500V800H0Z" fill="${h[1]}"/><path d="M0 560Q200 520 400 580V640Q200 590 0 640Z" fill="#fff" opacity=".2"/><path d="M0 620Q100 540 220 610T400 580V800H0Z" fill="${h[2]}"/><path d="M0 700Q140 640 260 700T400 680V800H0Z" fill="${h[3]}"/><g fill="${h[3]}"><path d="M30 700l14-46 14 46z"/><path d="M62 706l10-34 10 34z"/><path d="M330 690l14-46 14 46z"/><path d="M360 696l10-34 10 34z"/></g></svg>`;
+ $('#bgart').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`}
+// Theme
+const th=$('#th');[['pink','#d6336c'],['green','#2f9e44'],['yellow','#f59f00']].forEach(([k,c])=>{const b=document.createElement('button');b.style.cssText=`width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:${c};cursor:pointer;box-shadow:0 0 0 1px ${c}`;b.setAttribute('aria-label',k);b.onclick=()=>{setTheme(k);try{localStorage.setItem('th',k)}catch(e){}};th.append(b)});
+let t0='pink';try{t0=localStorage.getItem('th')||'pink'}catch(e){}setTheme(PAL[t0]?t0:'pink');
+// Resize
+$('#rz-p').onchange=e=>{if(e.target.value){const[a,b,c]=e.target.value.split(',');$('#rz-u').value='px';$('#rz-w').value=a;$('#rz-h').value=b;$('#rz-k').value=c;$('#rz-ks').value='1024'}};
+async function setDpi(b,d){const a=new Uint8Array(await b.arrayBuffer());if(a[2]===255&&a[3]===224&&a[6]===74){a[13]=1;a[14]=d>>8;a[15]=d&255;a[16]=d>>8;a[17]=d&255}return new Blob([a],{type:'image/jpeg'})}
+function conv(){const v=+$('#cv-v').value*$('#cv-u').value;$('#cv-o').innerHTML=`${v.toLocaleString()} Bytes<br>${(v/1024).toFixed(2)} KB<br>${(v/1048576).toFixed(4)} MB<br>${(v/1073741824).toFixed(6)} GB`}
+function len(){const v=+$('#cl-v').value,u=$('#cl-u').value,d=+$('#cl-d').value,i=u==='mm'?v/25.4:u==='cm'?v/2.54:v;$('#cl-o').textContent=`${Math.round(i*d)} पिक्सल (${d} DPI पर)`}
+['cv-v','cv-u'].forEach(k=>$('#'+k).oninput=conv);['cl-v','cl-u','cl-d'].forEach(k=>$('#'+k).oninput=len);conv();len();
+$('#rz-go').onclick=async()=>{
+  const f=$('#rz-f').files[0];if(!f)return $('#rz-m').textContent='पहले फोटो चुनें।';
+  const img=await loadImg(f),dpi=+$('#rz-d').value||300,u=$('#rz-u').value,cvp=v=>Math.min(8000,Math.max(1,Math.round(u==='mm'?v/25.4*dpi:u==='cm'?v/2.54*dpi:u==='in'?v*dpi:v))),w=cvp(+$('#rz-w').value),h=cvp(+$('#rz-h').value),max=+$('#rz-k').value*+$('#rz-ks').value;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  let lo=0.05,hi=0.95,best=await toBlob(c,'image/jpeg',lo);
+  for(let i=0;i<8;i++){const m=(lo+hi)/2,b=await toBlob(c,'image/jpeg',m);if(b.size<=max){best=b;lo=m}else hi=m}
+  best=await setDpi(best,dpi);const ok=best.size<=max;$('#rz-m').textContent=ok?`तैयार: ${w}x${h} पिक्सल, ${dpi} DPI, ${kb(best)}`:`साइज़ ${kb(best)} रहा, चौड़ाई-ऊँचाई घटाकर फिर कोशिश करें।`;
+  $('#rz-o').innerHTML='';const im=new Image();im.src=URL.createObjectURL(best);$('#rz-o').append(im);
+  const d=document.createElement('button');d.className='btn alt';d.textContent='डाउनलोड';d.onclick=()=>dl(best,'resized.jpg');$('#rz-o').append(d);
+};
+
+// Social sizes
+const SM={
+'YouTube':[['थंबनेल',1280,720],['वीडियो 16:9 (Full HD)',1920,1080],['Shorts वीडियो',1080,1920],['चैनल बैनर',2560,1440],['प्रोफाइल फोटो',800,800]],
+'Instagram':[['पोस्ट चौकोर',1080,1080],['पोस्ट पोर्ट्रेट 4:5',1080,1350],['पोस्ट लैंडस्केप',1080,566],['रील / स्टोरी',1080,1920],['प्रोफाइल फोटो',320,320]],
+'Facebook':[['पोस्ट फोटो',1200,630],['वीडियो 16:9',1280,720],['स्टोरी / रील',1080,1920],['कवर फोटो',820,312],['प्रोफाइल फोटो',320,320]],
+'Snapchat':[['स्नैप / स्टोरी',1080,1920],['जियोफ़िल्टर',1080,2340]],
+'ShareChat / Moj':[['पोस्ट चौकोर',1080,1080],['Moj वीडियो',1080,1920],['प्रोफाइल फोटो',500,500]],
+'X (Twitter)':[['पोस्ट फोटो',1600,900],['वीडियो',1280,720],['हेडर',1500,500],['प्रोफाइल फोटो',400,400]],
+'LinkedIn':[['पोस्ट फोटो',1200,627],['वीडियो',1920,1080],['बैनर',1584,396],['प्रोफाइल फोटो',400,400]],
+'Pinterest':[['पिन 2:3',1000,1500],['पिन चौकोर',1000,1000]],
+'WhatsApp':[['स्टेटस',1080,1920],['प्रोफाइल DP',500,500]],
+'Telegram':[['चैनल / ग्रुप फोटो',512,512],['स्टिकर',512,512]],
+'TikTok':[['वीडियो',1080,1920],['प्रोफाइल फोटो',200,200]]};
+const smP=$('#sm-p'),smT=$('#sm-t');let smBlob=null,smExt='png';
+Object.keys(SM).forEach(k=>smP.add(new Option(k,k)));
+const smSz=()=>SM[smP.value][smT.value];
+function smInfo(){const[,w,h]=smSz(),g=(a,b)=>b?g(b,a%b):a,d=g(w,h);$('#sm-i').textContent=`साइज़: ${w}x${h} पिक्सल, अनुपात ${w/d}:${h/d}`}
+function smFill(){smT.innerHTML='';SM[smP.value].forEach((s,i)=>smT.add(new Option(`${s[0]} (${s[1]}x${s[2]})`,i)));smInfo()}
+smP.onchange=smFill;smT.onchange=smInfo;smFill();
+function smDraw(src,sw,sh,c,w,h,fit,bg){c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);const s=(fit==='cover'?Math.max:Math.min)(w/sw,h/sh),dw=sw*s,dh=sh*s;x.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh)}
+function smText(c,t,col,k){if(!t)return;const x=c.getContext('2d'),fs=c.height*k/100;x.font=`700 ${fs}px Hind,sans-serif`;x.textAlign='center';x.textBaseline='bottom';x.lineJoin='round';x.lineWidth=fs/6;x.strokeStyle='#000';x.fillStyle=col;
+ const ls=[];let l='';for(const w of t.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>c.width*0.9&&l){ls.push(l);l=w}else l=n}ls.push(l);
+ ls.forEach((s,i)=>{const y=c.height*0.95-(ls.length-1-i)*fs*1.2;x.strokeText(s,c.width/2,y);x.fillText(s,c.width/2,y)})}
+$('#sm-go').onclick=async()=>{
+ const f=$('#sm-f').files[0];if(!f)return $('#sm-m').textContent='पहले फोटो या वीडियो चुनें।';
+ const[,w,h]=smSz(),fit=$('#sm-fit').value,bg=$('#sm-bg').value,c=$('#sm-cv');$('#sm-dl').hidden=true;c.hidden=false;
+ try{
+  if(f.type.startsWith('video')){
+   const v=document.createElement('video');v.src=URL.createObjectURL(f);v.playsInline=true;await new Promise(r=>v.onloadedmetadata=r);
+   const ac=new(window.AudioContext||window.webkitAudioContext)(),dst=ac.createMediaStreamDestination();ac.createMediaElementSource(v).connect(dst);
+   const st=c.captureStream(30);dst.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+   const mt=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:5e6}),ch=[];
+   rec.ondataavailable=e=>ch.push(e.data);
+   rec.onstop=()=>{smBlob=new Blob(ch,{type:mt});smExt=mt.includes('mp4')?'mp4':'webm';$('#sm-m').textContent=`वीडियो तैयार: ${w}x${h}, ${kb(smBlob)}`;$('#sm-dl').hidden=false;ac.close()};
+   const tick=()=>{smDraw(v,v.videoWidth,v.videoHeight,c,w,h,fit,bg);$('#sm-m').textContent=`बन रहा है... ${Math.round(v.currentTime/v.duration*100)}%`;if(!v.ended)requestAnimationFrame(tick)};
+   v.onended=()=>setTimeout(()=>rec.stop(),300);rec.start();await ac.resume();await v.play();tick();
+  }else{
+   const i=await loadImg(f);smDraw(i,i.width,i.height,c,w,h,fit,bg);smText(c,$('#sm-tx').value.trim(),$('#sm-tc').value,+$('#sm-ts').value);
+   smBlob=await toBlob(c,'image/png');smExt='png';$('#sm-m').textContent=`तैयार: ${w}x${h} पिक्सल, ${kb(smBlob)}`;$('#sm-dl').hidden=false;
+  }
+ }catch(e){$('#sm-m').textContent='यह फाइल इस ब्राउज़र में नहीं बन पाई। Chrome में फिर कोशिश करें।'}
+};
+$('#sm-dl').onclick=()=>dl(smBlob,'social.'+smExt);
+
+// Background remove
+$('#bg-t').oninput=e=>$('#bg-tv').textContent=e.target.value;
+$('#bg-go').onclick=async()=>{
+  const f=$('#bg-f').files[0];if(!f)return $('#bg-m').textContent='पहले फोटो चुनें।';
+  const img=await loadImg(f),s=Math.min(1,1400/Math.max(img.width,img.height)),w=Math.round(img.width*s),h=Math.round(img.height*s);
+  const c=$('#bg-cv');c.hidden=false;c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+  const id=x.getImageData(0,0,w,h),d=id.data,t=+$('#bg-t').value;
+  const px=(i)=>[d[i*4],d[i*4+1],d[i*4+2]];
+  const cs=[0,w-1,w*(h-1),w*h-1].map(px),bg=[0,1,2].map(k=>cs.reduce((a,p)=>a+p[k],0)/4);
+  const near=i=>{const p=px(i);return Math.hypot(p[0]-bg[0],p[1]-bg[1],p[2]-bg[2])<=t};
+  const seen=new Uint8Array(w*h),st=[];
+  const add=i=>{if(!seen[i]&&near(i)){seen[i]=1;st.push(i)}};
+  for(let i=0;i<w;i++){add(i);add(w*(h-1)+i)}for(let j=0;j<h;j++){add(j*w);add(j*w+w-1)}
+  while(st.length){const i=st.pop(),cx=i%w,cy=(i/w)|0;if(cx>0)add(i-1);if(cx<w-1)add(i+1);if(cy>0)add(i-w);if(cy<h-1)add(i+w)}
+  const col=$('#bg-c').value,rgb=col?[1,3,5].map(k=>parseInt(col.substr(k,2),16)):null;
+  for(let i=0;i<w*h;i++)if(seen[i]){if(rgb){d[i*4]=rgb[0];d[i*4+1]=rgb[1];d[i*4+2]=rgb[2]}else d[i*4+3]=0}
+  x.putImageData(id,0,0);c.classList.toggle('chk',!col);
+  $('#bg-m').textContent='हो गया। अगर किनारे कट गए या बैकग्राउंड बचा है तो स्लाइडर बदलकर फिर दबाएँ।';$('#bg-dl').hidden=false;
+};
+$('#bg-dl').onclick=async()=>dl(await toBlob($('#bg-cv'),'image/png'),'no-background.png');
+
+// PDF builder (JPEG pages, A4)
+function makePDF(pg){
+  const enc=new TextEncoder(),parts=[],offs=[];let off=0;
+  const push=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);off+=b.length};
+  const obj=(n,fn)=>{offs[n]=off;push(n+' 0 obj\n');fn();push('\nendobj\n')};
+  const n=pg.length;push('%PDF-1.4\n');
+  obj(1,()=>push('<</Type/Catalog/Pages 2 0 R>>'));
+  obj(2,()=>push(`<</Type/Pages/Kids[${pg.map((_,i)=>(3+i*3)+' 0 R').join(' ')}]/Count ${n}>>`));
+  pg.forEach((j,i)=>{const p=3+i*3,W=595,H=842,s=Math.min(W/j.w,H/j.h),w=j.w*s,h=j.h*s,x=(W-w)/2,y=(H-h)/2;
+    obj(p,()=>push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Contents ${p+1} 0 R/Resources<</XObject<</I ${p+2} 0 R>>>>>>`));
+    const c=`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /I Do Q`;
+    obj(p+1,()=>push(`<</Length ${c.length}>>\nstream\n${c}\nendstream`));
+    obj(p+2,()=>{push(`<</Type/XObject/Subtype/Image/Width ${j.w}/Height ${j.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.data.length}>>\nstream\n`);push(j.data);push('\nendstream')});});
+  const xr=off,tot=3+n*3;push(`xref\n0 ${tot}\n0000000000 65535 f \n`);
+  for(let i=1;i<tot;i++)push(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+  push(`trailer\n<</Size ${tot}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function jpegPage(src,w,h,q,s){
+  const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+  const b=await toBlob(c,'image/jpeg',q);return{data:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height};
+}
+$('#pd-go').onclick=async()=>{
+  const fs=[...$('#pd-f').files];if(!fs.length)return $('#pd-m').textContent='पहले फोटो चुनें।';
+  $('#pd-m').textContent='बन रही है...';const pg=[];
+  for(const f of fs){const i=await loadImg(f),s=Math.min(1,2000/Math.max(i.width,i.height));pg.push(await jpegPage(i,i.width,i.height,0.85,s))}
+  const b=makePDF(pg);$('#pd-m').textContent=`PDF तैयार: ${fs.length} पेज, ${kb(b)}`;dl(b,'photos.pdf');
+};
+
+// PDF compress (pdf.js from cdnjs)
+function loadPdfJs(){return new Promise((ok,no)=>{if(window.pdfjsLib)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{
+  pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob(["importScripts('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')"],{type:'text/javascript'}));ok()};s.onerror=no;document.head.append(s)})}
+$('#pc-go').onclick=async()=>{
+  const f=$('#pc-f').files[0];if(!f)return $('#pc-m').textContent='पहले PDF चुनें।';
+  const[sc,q]=$('#pc-l').value.split(',').map(Number);
+  try{$('#pc-m').textContent='तैयार हो रहा है...';await loadPdfJs();
+    const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,pg=[];
+    for(let n=1;n<=doc.numPages;n++){$('#pc-m').textContent=`पेज ${n}/${doc.numPages}...`;
+      const p=await doc.getPage(n),v=p.getViewport({scale:sc*1.4}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;
+      await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;pg.push(await jpegPage(c,c.width,c.height,q,1))}
+    const b=makePDF(pg);$('#pc-m').textContent=`पहले ${kb(f)}, अब ${kb(b)}`+(b.size>=f.size?'। यह PDF पहले से छोटी है, मूल फाइल ही रखें।':'');
+    if(b.size<f.size)dl(b,'compressed.pdf');
+  }catch(e){$('#pc-m').textContent='यह टूल अभी नहीं चल पाया। पेज रीफ्रेश करके फिर कोशिश करें।'}
+};
+
+// Photo editor
+const E={img:null,rot:0,flip:1,gray:0};
+function draw(){const i=E.img;if(!i)return;const c=$('#ed-cv'),r=E.rot%180!==0,w=i.width,h=i.height;c.width=r?h:w;c.height=r?w:h;c.hidden=false;const x=c.getContext('2d');
+  x.save();x.translate(c.width/2,c.height/2);x.rotate(E.rot*Math.PI/180);x.scale(E.flip,1);
+  x.filter=`brightness(${$('#ed-b').value}%) contrast(${$('#ed-c').value}%) saturate(${$('#ed-s').value}%) blur(${$('#ed-bl').value}px) grayscale(${E.gray})`;
+  x.drawImage(i,-w/2,-h/2);x.restore();$('#ed-dl').hidden=false}
+$('#ed-f').onchange=async e=>{const f=e.target.files[0];if(!f)return;const i=await loadImg(f),s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);E.img=c;draw()};
+['b','c','s','bl'].forEach(k=>$('#ed-'+k).oninput=draw);
+$('#ed-g').onclick=()=>{E.gray=E.gray?0:1;draw()};$('#ed-r').onclick=()=>{E.rot=(E.rot+90)%360;draw()};$('#ed-fl').onclick=()=>{E.flip*=-1;draw()};
+$('#ed-dl').onclick=async()=>dl(await toBlob($('#ed-cv'),'image/jpeg',0.92),'edited.jpg');
+// App install
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').hidden=false});
+$('#inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('#inst').hidden=true}};
+</script>
+</body>
+</html>
